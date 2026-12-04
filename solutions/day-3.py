@@ -41,10 +41,65 @@ def count_squares(grid: List[str]) -> int:
     return total
 
 
+def count_rotated_squares(grid: List[str]) -> int:
+    """Count all rotated squares whose four corners are trees."""
+    # start an empty list of tree locations
+    trees = []
+
+    # iterate over each row within the grid
+    for row_index, row_text in enumerate(grid):
+        # iterate over each cell within the row
+        for col_index, cell in enumerate(row_text):
+            if cell == "#":
+                # if the cell contains a tree, record its coordinates
+                trees.append((row_index, col_index))
+
+    # convert the list of tree coordinates into a set for faster lookup
+    tree_set = set(trees)
+
+    # hold unique squares that will be discovered
+    found_squares = set()
+
+    # choose first tree point A
+    for i in range(len(trees)):
+        # retrieve coordinates from trees list
+        a_row, a_col = trees[i]
+
+        # choose second tree point B (only points after A to avoid duplicates)
+        for j in range(i + 1, len(trees)):
+            b_row, b_col = trees[j]
+
+            # side vector (line) from A to B
+            dr = b_row - a_row
+            dc = b_col - a_col
+
+            # --- orientation 1 ---
+            c = (a_row - dc, a_col + dr)
+            d = (b_row - dc, b_col + dr)
+
+            # check if both C and D are trees to form a square
+            if c in tree_set and d in tree_set:
+                square = tuple(sorted(((a_row, a_col), (b_row, b_col), c, d)))
+                found_squares.add(square)
+
+            # --- orientation 2 ---
+            c = (a_row + dc, a_col - dr)
+            d = (b_row + dc, b_col - dr)
+
+            # check if both C and D are trees to form a square
+            if c in tree_set and d in tree_set:
+                square = tuple(sorted(((a_row, a_col), (b_row, b_col), c, d)))
+                found_squares.add(square)
+
+    return len(found_squares)
+
+
 def main():
     grid = read_input()
     total = count_squares(grid)
+    rotated_total = count_rotated_squares(grid)
     print(f"Total squares: {total}")
+    print(f"Total rotated squares: {rotated_total}")
 
 
 if __name__ == "__main__":
