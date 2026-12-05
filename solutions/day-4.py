@@ -9,11 +9,13 @@ def read_input() -> List[str]:
         return f.read().splitlines()
 
 
+def format_input(barcode_lines: List[str]) -> str:
+    """Converts a list of barcode lines into a single string."""
+    return "".join(barcode_lines)
+
+
 def pattern_fits(barcode: str, k: int) -> bool:
     """Return whether a repeating pattern of length k can reproduce the barcode."""
-    # TODO: Check the barcode one position at a time.
-    # i = current character position
-    # i % k = which slot in the k-character pattern is used
 
     slots = {}
     i = 0
@@ -43,7 +45,10 @@ def main():
     total = 0
     for barcode in barcode_lines:
         total += minimum_instructions(barcode)
-    print(total)
+    print(f"Part 1: {total}")
+
+    single_barcode = format_input(barcode_lines)
+    print(f"Part 2: {minimum_instructions(single_barcode)}")
 
 
 if __name__ == "__main__":
