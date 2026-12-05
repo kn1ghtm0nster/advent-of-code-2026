@@ -31,10 +31,11 @@ def pattern_fits(barcode: str, k: int) -> bool:
 
 def minimum_instructions(barcode: str) -> int:
     """Return the shortest repeating instruction pattern length for one barcode."""
-    # TODO: Try k = 1, then 2, then 3, ... until pattern_fits is True.
+
     for k in range(1, len(barcode) + 1):
         if pattern_fits(barcode, k):
             return k
+    return len(barcode)
 
 
 def main():

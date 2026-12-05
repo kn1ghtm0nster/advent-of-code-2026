@@ -1,0 +1,2 @@
+# ignore all pycache directories including nested ones
+**/__pycache__/
